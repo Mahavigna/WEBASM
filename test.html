@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wasm C Scientific Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <div class="calc-chassis">
+    <div class="header">
+      <span>C-WASM FX-991</span>
+      <span><span id="dot" class="status-dot"></span><span id="statusText">LOADING</span></span>
+    </div>
+
+    <div class="display">
+      <div class="history" id="history"></div>
+      <div class="main-readout" id="display">0</div>
+    </div>
+
+    <div class="keypad">
+      <!-- Row 1: Scientific -->
+      <button class="btn-sci" data-sci="1" data-label="sin">sin</button>
+      <button class="btn-sci" data-sci="2" data-label="cos">cos</button>
+      <button class="btn-sci" data-sci="3" data-label="tan">tan</button>
+      <button class="btn-sci" data-sci="10" data-label="π">π</button>
+      <button class="btn-ac"  data-action="clear">AC</button>
+
+      <!-- Row 2: Scientific -->
+      <button class="btn-sci" data-sci="4" data-label="√">√</button>
+      <button class="btn-sci" data-sci="5" data-label="sqr">x²</button>
+      <button class="btn-sci" data-op="^">xʸ</button>
+      <button class="btn-sci" data-sci="11" data-label="e">e</button>
+      <button class="btn-ac"  data-action="del">DEL</button>
+
+      <!-- Row 3 -->
+      <button class="btn-sci" data-sci="6" data-label="ln">ln</button>
+      <button class="btn-num" data-num="7">7</button>
+      <button class="btn-num" data-num="8">8</button>
+      <button class="btn-num" data-num="9">9</button>
+      <button class="btn-op"  data-op="/">÷</button>
+
+      <!-- Row 4 -->
+      <button class="btn-sci" data-sci="7" data-label="log">log</button>
+      <button class="btn-num" data-num="4">4</button>
+      <button class="btn-num" data-num="5">5</button>
+      <button class="btn-num" data-num="6">6</button>
+      <button class="btn-op"  data-op="*">×</button>
+
+      <!-- Row 5 -->
+      <button class="btn-sci" data-sci="8" data-label="fact">n!</button>
+      <button class="btn-num" data-num="1">1</button>
+      <button class="btn-num" data-num="2">2</button>
+      <button class="btn-num" data-num="3">3</button>
+      <button class="btn-op"  data-op="-">−</button>
+
+      <!-- Row 6 -->
+      <button class="btn-sci" data-sci="9" data-label="inv">1/x</button>
+      <button class="btn-num" data-action="sign">±</button>
+      <button class="btn-num" data-num="0">0</button>
+      <button class="btn-num" data-num=".">.</button>
+      <button class="btn-op"  data-op="+">+</button>
+
+      <!-- Row 7: Bottom bar -->
+      <button class="btn-sci" data-paren="(">(</button>
+      <button class="btn-sci" data-paren=")">)</button>
+      <button class="btn-sci" data-op="%">mod</button>
+      <button class="btn-sci" data-action="ans">Ans</button>
+      <button class="btn-eq"  style="grid-column: span 1;" data-action="equals">=</button>
+    </div>
+  </div>
+
+</body>
+</html>

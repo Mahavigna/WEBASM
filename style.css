@@ -1,0 +1,175 @@
+:root {
+  --bg: #0b0f19;
+  --chassis: #161d2f;
+  --screen: #090d16;
+  --btn-num: #1e293b;
+  --btn-num-hover: #293548;
+  --btn-sci: #172033;
+  --btn-sci-hover: #222f4a;
+  --btn-op: #2563eb;
+  --btn-op-hover: #3b82f6;
+  --btn-eq: #10b981;
+  --btn-eq-hover: #34d399;
+  --btn-ac: #ef4444;
+  --text: #f8fafc;
+  --muted: #64748b;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  background: var(--bg);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+
+.calc-chassis {
+  container-type: inline-size;
+  background: var(--chassis);
+  width: 100%;
+  max-width: 400px;
+  min-width: 240px;
+  padding: clamp(12px, 5.5cqw, 22px);
+  border-radius: clamp(16px, 6cqw, 24px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid #263147;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: clamp(8px, 3cqw, 12px);
+  font-size: clamp(0.62rem, 2.1cqw, 0.75rem);
+  letter-spacing: 1px;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.status-dot {
+  display: inline-block;
+  width: clamp(6px, 2cqw, 8px);
+  height: clamp(6px, 2cqw, 8px);
+  border-radius: 50%;
+  background: #eab308;
+  margin-right: 6px;
+}
+
+.status-dot.ready {
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.display {
+  background: var(--screen);
+  border-radius: clamp(10px, 3.5cqw, 14px);
+  padding: clamp(10px, 4cqw, 16px) clamp(12px, 4.5cqw, 18px);
+  margin-bottom: clamp(12px, 4.5cqw, 18px);
+  text-align: right;
+  border: 1px solid #1e293b;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+  min-width: 0;
+}
+
+.history {
+  min-height: 1.2em;
+  font-size: clamp(0.72rem, 2.4cqw, 0.85rem);
+  color: var(--muted);
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main-readout {
+  font-size: clamp(1.4rem, 9cqw, 2.2rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(5px, 2.2cqw, 9px);
+}
+
+button {
+  min-width: 0;
+  height: clamp(36px, 13cqw, 50px);
+  padding: 0 2px;
+  border: none;
+  border-radius: clamp(8px, 3cqw, 12px);
+  display: grid;
+  place-items: center;
+  font-size: clamp(0.75rem, 3.2cqw, 1rem);
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: transform 0.06s ease, background 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.btn-sci {
+  background: var(--btn-sci);
+  color: #93c5fd;
+  font-size: clamp(0.7rem, 2.8cqw, 0.88rem);
+}
+
+.btn-sci:hover {
+  background: var(--btn-sci-hover);
+}
+
+.btn-num {
+  background: var(--btn-num);
+  font-size: clamp(0.9rem, 3.8cqw, 1.15rem);
+}
+
+.btn-num:hover {
+  background: var(--btn-num-hover);
+}
+
+.btn-op {
+  background: var(--btn-op);
+  font-size: clamp(0.9rem, 3.8cqw, 1.15rem);
+}
+
+.btn-op:hover {
+  background: var(--btn-op-hover);
+}
+
+.btn-eq {
+  background: var(--btn-eq);
+  color: #052e16;
+  font-size: clamp(0.95rem, 4cqw, 1.2rem);
+}
+
+.btn-eq:hover {
+  background: var(--btn-eq-hover);
+}
+
+.btn-ac {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+  font-size: clamp(0.68rem, 2.7cqw, 0.85rem);
+}
+
+.btn-ac:hover {
+  background: rgba(239, 68, 68, 0.35);
+}
