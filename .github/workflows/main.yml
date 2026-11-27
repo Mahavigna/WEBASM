@@ -39,7 +39,7 @@ jobs:
       - name: Prepare static site bundle
         run: |
           mkdir -p _site
-          cp test.html style.css app.js test.wasm _site/
+          cp index.html style.css app.js test.wasm _site/
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
